@@ -1,0 +1,26 @@
+# Netlify e Cloudflare Pages leem este arquivo (vai para dist/ no build).
+# Segurança: o site só carrega arquivos dele mesmo; só pode ser embutido no próprio site e no da WR.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://wrconstrutora.com https://*.wrconstrutora.com
+
+# Página: sempre confere se há versão nova
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+
+# Código e fontes têm nome com hash (mudou, muda o nome): cache de 1 ano
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imagens: 1 semana (se trocar um render com o mesmo nome, em até 7 dias todos veem)
+/renders/*
+  Cache-Control: public, max-age=604800
+/plantas/*
+  Cache-Control: public, max-age=604800
+/marca/*
+  Cache-Control: public, max-age=604800
